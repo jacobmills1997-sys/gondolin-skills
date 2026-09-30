@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# per-machine notes stay local
+local.md

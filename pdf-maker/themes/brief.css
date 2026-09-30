@@ -1,0 +1,126 @@
+/* theme: brief | Read-through brief. US Letter, serif body, sans headings, title and page n of N in the footer. For a document read front to back once. The default. */
+
+@page {
+  size: Letter;
+  margin: 0.78in 0.8in 0.72in 0.8in;
+  @top-center {
+    content: string(mk-header);
+    font-family: "MK Sans", sans-serif; font-size: 7.4pt; letter-spacing: 0.09em;
+    color: #8a1c1c;
+  }
+  @bottom-left {
+    content: string(mk-footer);
+    font-family: "MK Sans", sans-serif; font-size: 7.4pt; color: #767b83;
+  }
+  @bottom-right {
+    content: counter(page) " of " counter(pages);
+    font-family: "MK Sans", sans-serif; font-size: 7.4pt; color: #767b83;
+  }
+  @footnote { border-top: 0.6pt solid #c2c7ce; padding-top: 4pt; margin-top: 8pt; }
+}
+
+html {
+  font-family: "MK Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.4pt; line-height: 1.47; color: #14171c;
+}
+body { hyphens: none; text-align: left; }
+
+h1, h2, h3, h4, h5, h6, .mk-label, .mk-byline, .mk-standfirst, .mk-subtitle, th, nav.mk-toc {
+  font-family: "MK Sans", "Liberation Sans", Arial, sans-serif;
+}
+
+/* ---------------------------------------------------------------- title block */
+
+.mk-title-block { margin: 0 0 13pt 0; padding-bottom: 8pt; border-bottom: 2.6pt solid #0b0d11; }
+.mk-label {
+  font-size: 7.6pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #8a1c1c; margin: 0 0 5pt 0;
+}
+h1.mk-doc-title {
+  font-size: 2rem; font-weight: 700; line-height: 1.12; margin: 0 0 4pt 0;
+  color: #0b0d11; letter-spacing: -0.5pt;
+}
+.mk-subtitle { font-size: 1.1rem; color: #33383f; margin: 0 0 6pt 0; line-height: 1.3; }
+.mk-standfirst { font-size: 0.93rem; color: #464b53; margin: 0; line-height: 1.42; }
+.mk-standfirst strong { color: #0b0d11; }
+.mk-byline { font-size: 0.8rem; color: #5f646c; margin: 6pt 0 0 0; }
+
+/* ---------------------------------------------------------------- headings */
+
+/* Sections FLOW. A forced page break per section cost six half-empty pages on one brief and
+   five on another, and pushed an 11-page document past its length. A generous top margin
+   plus break-after: avoid separates sections without spending paper. Use --break h2 only
+   when each section really must start a page. */
+.mk-body h1 {
+  font-size: 1.62rem; font-weight: 700; margin: 22pt 0 9pt 0; padding: 0 0 5pt 0;
+  color: #0b0d11; border-bottom: 2pt solid #0b0d11; line-height: 1.15; letter-spacing: -0.3pt;
+}
+h2 {
+  font-size: 1.35rem; font-weight: 700; margin: 19pt 0 9pt 0; padding: 0 0 4.5pt 0;
+  color: #0b0d11; border-bottom: 1.2pt solid #9aa1ab; line-height: 1.2; letter-spacing: -0.25pt;
+}
+.mk-body > h1:first-child, .mk-body > h2:first-child { margin-top: 0; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 13pt 0 4pt 0; color: #1b1f26; line-height: 1.25; }
+h4 { font-size: 0.98rem; font-weight: 700; margin: 10pt 0 3pt 0; color: #33383f; }
+h5, h6 { font-size: 0.94rem; font-weight: 700; margin: 8pt 0 2pt 0; color: #33383f; }
+
+/* ---------------------------------------------------------------- text */
+
+p { margin: 0 0 7pt 0; }
+
+/* Briefs lean on bold as their main signal, sometimes 160 spans in 4,000 words. Heavy
+   black everywhere reads as shouting. Near-black at 700 keeps bold ranked above the prose
+   without turning every third line into a headline. */
+strong { color: #05070a; font-weight: 700; }
+
+a { color: #1a4f8b; }
+
+ul, ol { margin: 0 0 7pt 0; padding-left: 17pt; }
+li { margin: 0 0 4pt 0; padding-left: 2pt; }
+li > ul, li > ol { margin: 4pt 0 0 0; }
+li > p { margin: 0 0 4pt 0; }
+
+/* Verbatim quotation gets the one treatment nothing else in the document uses. */
+blockquote {
+  margin: 9pt 0 10pt 0; padding: 8pt 12pt; border-left: 3.4pt solid #0b0d11;
+  background: #f3f5f7; font-size: 0.98rem; line-height: 1.44; break-inside: avoid;
+}
+blockquote p { margin: 0 0 5pt 0; }
+blockquote p:last-child { margin: 0; }
+
+code {
+  font-family: "Liberation Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em; background: #eef0f3; padding: 0.5pt 2.4pt; border-radius: 2pt; color: #14181e;
+}
+pre {
+  background: #f3f5f7; padding: 7pt 9pt; border-radius: 2pt; margin: 6pt 0 9pt 0;
+  font-size: 0.84rem; line-height: 1.35;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* ---------------------------------------------------------------- tables */
+
+table { margin: 7pt 0 9pt 0; font-size: 0.885rem; line-height: 1.34; }
+th {
+  font-size: 0.85rem; font-weight: 700; background: #e9ecf0; color: #0b0d11;
+  padding: 4.5pt 6pt; border-top: 1pt solid #0b0d11; border-bottom: 1pt solid #0b0d11;
+  vertical-align: bottom;
+}
+td { padding: 4.2pt 6pt; border-bottom: 0.6pt solid #d6dae0; }
+tbody tr:last-child td { border-bottom: 1pt solid #0b0d11; }
+th code, td code { font-size: 0.8rem; }
+
+/* ---------------------------------------------------------------- contents */
+
+nav.mk-toc { margin: 0 0 16pt 0; font-size: 0.9rem; }
+.mk-toc-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 6pt 0; border: 0; padding: 0; }
+nav.mk-toc li { margin: 0 0 2.5pt 0; }
+nav.mk-toc li.mk-toc-1 { font-weight: 700; }
+
+/* ---------------------------------------------------------------- cover */
+
+.mk-cover { padding-top: 2.2in; }
+.mk-cover h1.mk-doc-title { font-size: 2.9rem; line-height: 1.05; margin-bottom: 10pt; }
+.mk-cover .mk-subtitle { font-size: 1.3rem; }
+.mk-cover .mk-rule { border-top: 2.6pt solid #0b0d11; margin: 14pt 0 12pt 0; width: 100%; }
+.mk-cover .mk-byline { font-size: 0.95rem; margin-top: 0; }

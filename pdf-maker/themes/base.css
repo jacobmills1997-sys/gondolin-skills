@@ -1,0 +1,120 @@
+/* base.css: structure shared by every theme.
+
+   Loaded after fonts.css and before the theme file, which sets the page, the type scale and
+   the colors, so anything here is a default a theme may override. Every class the builder
+   emits starts with mk- so that none of this can collide with the classes in a document's
+   own HTML (a register with its own .cover or .src must not inherit a page break or nowrap). */
+
+/* Page-margin boxes (running header and footer) inherit from the root element, not from
+   body. Fonts set only on body leave the footer in the engine's default serif. So the root
+   carries the family, and every margin box in a theme names its font explicitly as well. */
+html { font-family: "MK Sans", "Liberation Sans", Arial, sans-serif; font-size: 10.4pt; }
+body { margin: 0; }
+
+/* The builder writes the running header and footer text into these spans. Themes read them
+   back with string(mk-header) and string(mk-footer). visibility: hidden keeps the spans'
+   own text out of the PDF's text layer (clipping alone left it there, invisible, garbling
+   copy, search and screen readers); display: none would stop string-set working at all. */
+.mk-strings { visibility: hidden; height: 0; overflow: hidden; margin: 0; padding: 0; }
+.mk-footer-text { string-set: mk-footer content(); }
+.mk-header-text { string-set: mk-header content(); }
+.mk-title-text  { string-set: mk-title content(); }
+
+/* ------------------------------------------------------------------ flow */
+
+h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+p { orphans: 2; widows: 2; }
+.mk-pagebreak { break-after: page; height: 0; margin: 0; }
+
+/* The title block and cover are not part of the running chapter header. */
+.mk-body h1 { string-set: mk-chapter content(); }
+
+/* ------------------------------------------------------------------ inline */
+
+a { color: inherit; text-decoration: none; }
+
+/* overflow-wrap, never word-break: break-all. break-all split an identifier across a line
+   (common._VO / LATILE) so it could not be copied out of the page. This only breaks what
+   will not otherwise fit, which in practice is long URLs. */
+a, code { overflow-wrap: break-word; }
+
+del { text-decoration: line-through; }
+
+/* Bracketed source markers, [EV-0081] or [17 U.S.C. 107], when --mark-sources is on:
+   readable when someone asks how you know, out of the way of the prose otherwise. */
+.mk-src { font-size: 0.8em; color: #5f646c; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ blocks */
+
+img, svg { max-width: 100%; height: auto; }
+p > img:only-child { display: block; margin: 6pt auto; }
+figure { margin: 8pt 0; break-inside: avoid; }
+
+pre {
+  white-space: pre-wrap; overflow-wrap: break-word;
+  break-inside: avoid;
+}
+
+hr { border: 0; border-top: 0.8pt solid #c2c7ce; margin: 11pt 0; }
+
+/* Tables: the header row repeats on every page a table crosses, and a row never splits. */
+table { border-collapse: collapse; width: 100%; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+/* Column alignment from the Markdown (:--:, --:) arrives as an inline style and wins. */
+th, td { text-align: left; vertical-align: top; }
+
+dl { margin: 0 0 7pt 0; }
+dt { font-weight: 700; break-after: avoid; }
+dd { margin: 0 0 5pt 1.4em; }
+
+/* Task lists: a drawn box, so it does not depend on a font having ballot-box glyphs. */
+ul.contains-task-list { list-style: none; padding-left: 0.4em; }
+li.task-list-item { list-style: none; }
+.mk-task {
+  display: inline-block; width: 0.72em; height: 0.72em; margin-right: 0.45em;
+  border: 0.9pt solid currentColor; border-radius: 1.5pt; vertical-align: -0.06em;
+}
+.mk-task.mk-done { background: currentColor; position: relative; }
+.mk-task.mk-done::after {
+  content: ""; position: absolute; left: 0.22em; top: 0.04em; width: 0.17em; height: 0.38em;
+  border: solid #ffffff; border-width: 0 0.11em 0.11em 0; transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------------ memo header */
+
+table.mk-memo { width: auto; margin: 6pt 0 0 0; font-size: 0.92em; }
+table.mk-memo th { padding: 1.5pt 12pt 1.5pt 0; font-weight: 700; background: none; border: 0; }
+table.mk-memo td { padding: 1.5pt 0; border: 0; }
+
+/* ------------------------------------------------------------------ footnotes */
+
+/* Page footnotes. The builder moves each note's text to its reference as
+   <span class="fn">, and the engine floats it to the foot of that page. */
+.mk-fn { float: footnote; font-size: 0.78rem; line-height: 1.35; font-style: normal; font-weight: 400; text-align: left; }
+.mk-fn::footnote-call { content: counter(footnote); vertical-align: super; font-size: 0.68em; line-height: 0; }
+.mk-fn::footnote-marker { content: counter(footnote) ". "; }
+
+/* Endnotes (--endnotes). */
+section.mk-endnotes { margin-top: 16pt; font-size: 0.86rem; line-height: 1.38; }
+section.mk-endnotes ol { padding-left: 1.6em; }
+section.mk-endnotes li { margin-bottom: 3pt; }
+section.mk-endnotes li p { margin: 0; }
+a.footnote-backref { display: none; }
+sup.footnote-ref { font-size: 0.68em; line-height: 0; }
+
+/* ------------------------------------------------------------------ contents */
+
+nav.mk-toc ul { list-style: none; margin: 0; padding: 0; }
+nav.mk-toc li { margin: 0; }
+nav.mk-toc li.mk-toc-2 { padding-left: 1.2em; }
+nav.mk-toc a::after { content: leader(".") " " target-counter(attr(href), page); }
+.mk-toc-title { bookmark-level: none; }
+
+/* ------------------------------------------------------------------ cover */
+
+.mk-cover { page: mk-cover; break-after: page; }
+@page mk-cover {
+  @top-left { content: none; } @top-center { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; }
+}

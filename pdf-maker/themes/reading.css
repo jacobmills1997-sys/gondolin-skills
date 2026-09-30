@@ -1,0 +1,121 @@
+/* theme: reading | Long reading copy for a tablet or screen. A4 (its 1.414 ratio fills an 11 or 13 inch iPad Pro with no letterboxing), Roboto, cover and contents by default, each top-level heading starts a page, current chapter in the running header. */
+
+/* The rule under the running header is the page area's top border, so it spans the full
+   width. Borders on the three header boxes left gaps wherever a box was empty. */
+@page {
+  size: A4;
+  margin: 2.1cm 2cm 2cm 2cm;
+  border-top: 0.4pt solid #d4cfc7;
+  padding-top: 10pt;
+  @top-left {
+    content: string(mk-chapter);
+    font-family: "MK Condensed", "MK Sans", sans-serif; font-size: 8pt; color: #6b6b6b;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    vertical-align: bottom; padding-bottom: 4pt;
+  }
+  @top-right {
+    content: string(mk-footer);
+    font-family: "MK Condensed", "MK Sans", sans-serif; font-size: 8pt; color: #6b6b6b;
+    vertical-align: bottom; padding-bottom: 4pt;
+  }
+  @top-center {
+    content: string(mk-header);
+    font-family: "MK Condensed", "MK Sans", sans-serif; font-size: 8pt; color: #7a2718;
+    vertical-align: bottom; padding-bottom: 4pt;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: "MK Condensed", "MK Sans", sans-serif; font-size: 8pt; color: #6b6b6b;
+  }
+  @footnote { border-top: 0.5pt solid #d4cfc7; padding-top: 4pt; margin-top: 9pt; }
+}
+
+html {
+  font-family: "MK Sans", "Roboto", "Noto Sans", sans-serif;
+  font-size: 10.4pt; line-height: 1.5; color: #1a1a1a;
+}
+body { hyphens: none; }
+
+h1, h2, h3, h4, h5, h6, .mk-label, .mk-byline, .mk-subtitle, nav.mk-toc .mk-toc-1, .mk-toc-title, th {
+  font-family: "MK Condensed", "MK Sans", sans-serif;
+}
+
+/* ---------------------------------------------------------------- title block */
+
+.mk-title-block { margin: 0 0 16pt 0; padding-bottom: 8pt; border-bottom: 1.6pt solid #7a2718; }
+.mk-label {
+  font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #3c5a72; margin: 0 0 4pt 0;
+}
+h1.mk-doc-title { font-size: 2.2rem; font-weight: 900; line-height: 1.08; margin: 0 0 4pt 0; color: #7a2718; }
+.mk-subtitle { font-size: 1.25rem; font-weight: 700; color: #3c5a72; margin: 0 0 6pt 0; line-height: 1.25; }
+.mk-standfirst { font-size: 1.02rem; color: #3a3a3a; margin: 0; }
+.mk-byline { font-size: 0.85rem; color: #6b6b6b; margin: 6pt 0 0 0; }
+
+/* ---------------------------------------------------------------- headings */
+
+.mk-body h1 {
+  font-size: 2.1rem; font-weight: 700; color: #7a2718; line-height: 1.1;
+  margin: 0 0 18pt 0; padding-bottom: 5pt; border-bottom: 1.6pt solid #7a2718;
+}
+h2 { font-size: 1.4rem; font-weight: 700; color: #3c5a72; margin: 20pt 0 8pt 0; line-height: 1.2; }
+.mk-body > h2:first-child { margin-top: 0; }
+h3 { font-size: 1.15rem; font-weight: 700; color: #1a1a1a; margin: 14pt 0 6pt 0; }
+h4, h5, h6 { font-size: 1rem; font-weight: 700; color: #3a3a3a; margin: 11pt 0 4pt 0; }
+
+/* ---------------------------------------------------------------- text */
+
+p { margin: 0 0 8pt 0; }
+em { font-style: italic; }
+a { color: #3c5a72; }
+
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin: 0 0 4.5pt 0; }
+li > ul, li > ol { margin: 4pt 0 0 0; }
+li > p { margin: 0 0 4pt 0; }
+
+blockquote {
+  margin: 11pt 0; padding: 7pt 8pt 7pt 13pt; border-left: 2.2pt solid #7a2718;
+  background: #faf7f3; font-style: italic; font-size: 0.95rem; break-inside: avoid;
+}
+blockquote p { margin: 0 0 5pt 0; }
+blockquote p:last-child { margin: 0; }
+
+code {
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em; background: #f4f1ec; padding: 0.5pt 2.4pt; border-radius: 2pt;
+}
+pre { background: #f4f1ec; padding: 7pt 9pt; margin: 6pt 0 10pt 0; font-size: 0.84rem; line-height: 1.35; }
+pre code { background: none; padding: 0; font-size: 1em; }
+
+hr { border-top: 0.6pt solid #d4cfc7; width: 34%; margin: 14pt auto; }
+
+/* ---------------------------------------------------------------- tables */
+
+table { margin: 11pt 0 12pt 0; font-size: 0.85rem; line-height: 1.38; }
+th {
+  font-weight: 700; color: #7a2718; padding: 6.5pt 7pt;
+  border-bottom: 0.9pt solid #d4cfc7; vertical-align: bottom;
+}
+td { padding: 6.5pt 7pt; border-bottom: 0.4pt solid #d4cfc7; }
+
+/* ---------------------------------------------------------------- contents */
+
+nav.mk-toc { break-after: page; font-size: 1rem; }
+.mk-toc-title {
+  font-size: 1.85rem; font-weight: 700; color: #7a2718; margin: 0 0 12pt 0;
+  padding-bottom: 4pt; border-bottom: 1.2pt solid #7a2718;
+}
+nav.mk-toc li.mk-toc-1 { font-weight: 700; font-size: 1.06rem; color: #3c5a72; margin-top: 7pt; }
+nav.mk-toc li.mk-toc-2 { margin-top: 2pt; }
+
+/* ---------------------------------------------------------------- cover */
+
+@page mk-cover { border-top: none; padding-top: 0; }
+.mk-cover { padding-top: 3.6cm; }
+.mk-cover .mk-standfirst { font-size: 1.12rem; line-height: 1.5; color: #3a3a3a; margin-top: 14pt; max-width: 88%; }
+.mk-cover .mk-label { font-size: 9pt; margin-bottom: 10pt; }
+.mk-cover h1.mk-doc-title { font-size: 4.4rem; line-height: 1.02; margin: 0; }
+.mk-cover .mk-rule { border-top: 2pt solid #7a2718; margin: 10pt 0 12pt 0; }
+.mk-cover .mk-subtitle { font-size: 1.55rem; }
+.mk-cover .mk-byline { font-size: 1rem; margin-top: 10pt; }

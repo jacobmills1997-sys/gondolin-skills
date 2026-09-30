@@ -1,0 +1,18 @@
+/* fonts.css: the bundled fonts, under private family names.
+
+   Loaded before everything else, for every theme including `none`, so any document can ask
+   for "MK Sans", "MK Serif" or "MK Condensed" and get the shipped file rather than whatever
+   the system has installed. Declaring a face costs nothing until a document uses it: only
+   fonts actually drawn get embedded. Relative URLs resolve from this file's location. */
+
+@font-face { font-family: "MK Sans"; src: url("../fonts/Roboto-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "MK Sans"; src: url("../fonts/Roboto-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "MK Sans"; src: url("../fonts/Roboto-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "MK Sans"; src: url("../fonts/Roboto-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "MK Condensed"; src: url("../fonts/RobotoCondensed-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "MK Condensed"; src: url("../fonts/RobotoCondensed-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "MK Condensed"; src: url("../fonts/RobotoCondensed-Black.ttf"); font-weight: 900; font-style: normal; }
+@font-face { font-family: "MK Serif"; src: url("../fonts/LiberationSerif-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "MK Serif"; src: url("../fonts/LiberationSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "MK Serif"; src: url("../fonts/LiberationSerif-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "MK Serif"; src: url("../fonts/LiberationSerif-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
