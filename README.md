@@ -15,6 +15,10 @@ Claude Code skills from my own setup, published as they are. Each folder is one 
 | [photo-editing](photo-editing/) | Entry point for editing real photographs. Routes pixel work to GIMP and tonal work to darktable, and carries the order of operations and the checks. | **gimp-image-editing and darktable-editing beside it** |
 | [gimp-image-editing](gimp-image-editing/) | Drives GIMP 3 headlessly from Python for real pixel edits: face swaps between two frames, compositing, layer masks, tonal matching. | GIMP 3.x, opencv-python-headless, Pillow |
 | [darktable-editing](darktable-editing/) | Drives darktable headlessly to grade photos by writing XMP sidecars and exporting with `darktable-cli`, with a measurement loop to verify each change. | darktable, opencv-python-headless, numpy |
+| [filmgrain-1](filmgrain-1/) | A film look for darktable: tone curves, colour and film-like grain sized to the export, applied to raw photos by script or as a darktable style. | darktable 5.6.1, numpy, OpenCV, ImageMagick |
+| [iris-colour](iris-colour/) | Optional retouch: recolours irises to match a reference photo of the same person, keeping the real pixels. Run it by typing `/iris-colour`. | GIMP 3.x, numpy, OpenCV; **gimp-image-editing and filmgrain-1 beside it** |
+| [multi-agent-sweeps](multi-agent-sweeps/) | How to run research with many Claude subagents: which model and effort for each job, how many at once, and how to test whether the checkers work. | Claude Code; **copy `multi-agent-sweeps/agents/*.md` to `~/.claude/agents/`**. The outside-model steps are optional |
+| [transcribe-audio](transcribe-audio/) | Turns a recording into a speaker-labelled transcript by running several speech engines and listing every spot where they disagree. | Linux, ffmpeg, whisper-ctranslate2, a Python 3.13 environment with NeMo and pyannote, a Hugging Face token |
 | [consult](consult/) | Asks an outside model family for an adversarial second opinion to break a reasoning loop. | **Reference only:** it calls a `consult` wrapper around the Codex CLI that is not in this repo |
 
 Some notes mention my own machine and projects. They are examples, not requirements.
